@@ -1,0 +1,177 @@
+# =====================================================================================
+#  MODELO DE PERFIL — NÃO coloque seus dados aqui.
+#  Rode `python run.py init`: ele cria config/profile.yaml (que fica só no seu computador,
+#  está no .gitignore) a partir deste modelo. Depois edite o config/profile.yaml.
+#  Tudo que o robô digita nos formulários vem do SEU profile.yaml.
+# =====================================================================================
+
+personal:
+  first_name: "Seu"
+  last_name: "Sobrenome Completo"
+  cpf: ""                       # opcional; preenchido direto nos campos de CPF e NUNCA enviado para a IA
+  email: "voce@exemplo.com"
+  phone: "+55 11 91234-5678"
+  city: "São Paulo"
+  state: "SP"
+  country: "Brazil"
+  linkedin: "https://www.linkedin.com/in/seu-perfil"
+  github: "https://github.com/seu-usuario"
+  portfolio: ""                 # vazio = usa o GitHub em campos de "website/portfólio"
+  current_company: "Empresa Atual"   # ou a última empresa, se estiver sem emprego
+  current_title: "Software Engineer"
+
+# Currículos em PDF. Vai o PT se alguma pergunta do formulário estiver em português; senão o EN.
+# (Se tiver só um, aponte os dois para o mesmo arquivo.)
+resumes:
+  pt: "config/curriculo_pt.pdf"
+  en: "config/curriculo_en.pdf"
+
+answers:
+  # Valores MENSAIS. Vagas no Brasil -> R$ (CLT); vagas no exterior -> USD.
+  # Pediu anual -> x12. Pediu "apenas números" -> só o número. Lista de faixas -> a faixa que contém o valor.
+  salary_expectation:
+    brl: 0          # R$/mês quando pedem UM número
+    brl_min: 0      # faixa usada em campos de texto: "R$ X a R$ Y (CLT, mensal)" (0 = não usa faixa)
+    brl_max: 0
+    usd: 0          # USD/mês para vagas no exterior
+  # Último salário ("current/last salary"). 0 ou vazio = o campo fica amarelo para você preencher.
+  current_salary:
+    brl: 0
+    brl_type: CLT   # CLT | PJ  -> aparece como "R$ X (PJ, mensal)"
+    usd: 0
+  relatives_at_company: "No"          # "tem parentes trabalhando na empresa?"
+  previous_employers: []              # empresas onde já trabalhou ("já trabalhou aqui?" = sim só para estas)
+  location_preferences: "Prefiro remoto"   # texto livre para a IA (ex.: "aceito híbrido em SP")
+  work_authorization_notes: "Brasil = sim. EUA/Canadá/Reino Unido/Europa = não, e precisaria de visto/sponsorship."
+  open_to_contractor: "Yes"           # aceita PJ/contractor?
+  notice_period: "Immediate"
+  start_date: "Immediately"
+  years_experience: "3"
+  work_authorization: "Yes"           # autorizado a trabalhar no Brasil (outros países: ver custom_rules)
+  sponsorship: "No"
+  willing_to_relocate: "No"
+  remote: "Yes"
+  english_level: "Advanced"
+  # Alternativas em ordem de preferência (usa a primeira que existir na lista do formulário)
+  how_did_you_hear: ["Company website", "Career site", "Careers page", "Website", "Site da empresa",
+                     "Site de carreiras", "Other", "Outro", "Outros"]
+  eeo_decline: "Decline to self-identify"
+  # Diversidade — OPCIONAL. Vazio ([]) = "prefiro não responder".
+  # Coloque alternativas em ordem; o robô usa a que existir no formulário. Ex.:
+  #   race: ["Pardo", "Parda", "Brown"]
+  #   gender: ["Mulher cisgênero", "Feminino", "Cisgender woman", "Female", "Woman"]
+  #   pronouns: ["Ela/Dela", "She/Her"]
+  #   sexual_orientation: ["Heterossexual", "Heterosexual"]
+  #   disability: ["Não sou PCD", "Não", "No"]
+  race: []
+  gender: []
+  pronouns: []
+  sexual_orientation: []
+  disability: []
+
+# Usado só quando a IA está desligada (ai.provider: off). Variáveis: {company} e {title}.
+cover_letter:
+  en: |
+    Hi {company} team,
+
+    I'm a software engineer with experience in <suas principais tecnologias>. <Uma conquista com número>.
+    I'd love to bring that experience to the {title} role at {company}.
+
+    Best regards,
+    Seu Nome
+  pt: |
+    Olá, time {company}!
+
+    Sou engenheiro(a) de software com experiência em <suas principais tecnologias>. <Uma conquista com número>.
+    Tenho muito interesse na vaga de {title} na {company}.
+
+    Abraço,
+    Seu Nome
+
+# ---------------- IA para responder as perguntas ----------------
+# A IA lê cada pergunta como aparece na tela + seus currículos + este perfil + a vaga e sugere a resposta.
+# Nome, contato, links, cidade, CPF e salário NÃO passam pela IA: vêm direto daqui.
+ai:
+  provider: ollama      # ollama (local, grátis) | claude (API Anthropic, melhor, pago) | off
+  model: qwen2.5:7b     # ollama: qwen2.5:7b (≥ 8 GB de RAM/VRAM) | qwen2.5:14b (melhor, ≥ 16 GB)
+                        # claude: claude-opus-5-5 | claude-sonnet-5-5 | claude-haiku-5-5
+  effort: medium        # só para claude: low | medium | high
+  ollama_url: http://localhost:11434
+  # Fatos sobre você que NÃO estão no currículo. Quanto mais preciso, melhores as respostas.
+  # Recomendo MUITO a tabela de anos por tecnologia (modelos pequenos erram essa conta).
+  extra_context: |
+    - Disponível para começar imediatamente.
+    - Tempo de experiência por tecnologia:
+      React: X anos | TypeScript: X anos | Node.js: X anos | SQL: X anos
+
+# Regras fixas com prioridade (regex no texto da pergunta -> valor). A primeira que bater vence.
+custom_rules:
+  # Autorização/visto para países onde você NÃO tem permissão de trabalho (ajuste se tiver outra cidadania)
+  - pattern: "(authori[sz]ed|eligible|legally|right to work).*(united states|\\bu\\.?s\\.?a?\\b|america\\b|canada|\\buk\\b|united kingdom|europe|\\beu\\b|germany|ireland|portugal|spain)"
+    value: "No"
+  - pattern: "(sponsor|visa).*(united states|\\bu\\.?s\\.?a?\\b|canada|\\buk\\b|united kingdom|europe|\\beu\\b)"
+    value: "Yes"
+  - pattern: "time ?zone|fuso"
+    value: "UTC-3 (Brasília)"
+
+# ---------------- Critérios de seleção de vagas ----------------
+search:
+  max_age_days: 7           # só vagas publicadas nos últimos N dias
+  daily_limit: 50           # máximo de formulários preenchidos por dia (somando os modos)
+  min_score: 55             # nota mínima (0-100)
+  min_keyword_hits: 2       # a descrição precisa citar pelo menos N skills suas
+
+  # O título precisa bater com pelo menos um (regex). TROQUE pelo seu foco.
+  target_titles:
+    - "full.?stack"
+    - "front.?end"
+    - "back.?end"
+    - "software (engineer|developer)|engenheir[oa] de software"
+    - "desenvolvedor|developer|programador"
+
+  # Descarta se o título tiver qualquer um destes (ajuste à sua senioridade e stack).
+  exclude_titles:
+    - "intern\\b|internship|est[aá]gi|trainee|aprendiz"
+    - "staff|principal|distinguished"
+    - "manager|gerente|coordenador|director|diretor|\\bhead\\b|\\bvp\\b"
+    - "\\bqa\\b|quality|test|sdet"
+    - "devops|\\bsre\\b|site reliability"
+
+  # Opcional: descartar vagas afirmativas que não se aplicam a você (regex no TÍTULO / na DESCRIÇÃO).
+  # Ex.: "(afirmativa|affirmative|exclusiva)[^|]{0,80}(mulher|women)"
+  exclude_affirmative: []
+  exclude_affirmative_description: []
+
+  # Skills do SEU currículo — Nome: [regex procurado na descrição, peso]. TROQUE pelas suas.
+  keywords:
+    React: ["react(?![\\s-]?native)", 3]
+    TypeScript: ["typescript", 3]
+    JavaScript: ["javascript", 1]
+    Node.js: ["node(\\.?js)?", 2]
+    SQL: ["sql|postgres(ql)?|mysql", 1]
+    Docker: ["docker", 1]
+    AWS: ["\\baws\\b", 1]
+    CI/CD: ["ci/cd|pipelines?", 1]
+
+  # Localização
+  accept_remote: true
+  # Remota é aceita se o local for só "Remote" ou citar uma destas regiões ("Remote - US" é descartada)
+  remote_include_regions:
+    - "brazil|brasil|latam|latin america|am[eé]rica latina|south america|americas|worldwide|anywhere|global"
+    - "s[aã]o paulo|campinas|rio de janeiro|belo horizonte|curitiba|florian[oó]polis|porto alegre|recife|bras[ií]lia|\\bsp\\b"
+  # Presencial/híbrido aceito SEMPRE nestas cidades (a sua cidade):
+  locations:
+    - "s[aã]o paulo"
+  # Cidades onde HÍBRIDO vale para qualquer empresa e PRESENCIAL só para as premium_companies:
+  premium_locations: []
+  accept_hybrid_premium_locations: true
+
+  # Ajustes só para o modo --worldwide (vagas remotas no exterior). Ex.: { max_age_days: 21 }
+  worldwide: {}
+
+  # Empresas prioritárias: +premium_bonus na nota e vagas de até premium_max_age_days dias.
+  premium_bonus: 10
+  premium_max_age_days: 30
+  premium_companies:
+    - "nubank|ifood|mercado ?livre|quinto ?andar|vtex|\\bstone\\b|picpay|itau|ita[uú]|btg|\\bxp\\b|banco inter|\\bc6\\b"
+    - "google|microsoft|amazon|spotify|uber|airbnb|stripe|shopify|thoughtworks"

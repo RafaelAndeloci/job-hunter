@@ -1,0 +1,31 @@
+<html><head><meta charset="utf-8"></head><body>
+<h1>Desenvolvedor Full Stack Pleno</h1>
+<div id="job"><button id="apply" type="button">Candidatar-se</button></div>
+<div id="step2" style="display:none">
+  <h2>Perguntas da vaga</h2>
+  <label for="sal">Qual sua pretensão salarial? *</label><input id="sal" required>
+  <label for="eng">Qual seu nível de inglês? *</label>
+  <select id="eng" required><option>Selecione</option><option>Básico</option><option>Intermediário</option><option>Advanced</option></select>
+  <label for="mine">Campo que o usuário já preencheu</label><input id="mine">
+  <button id="finish" type="button">Finalizar candidatura</button>
+</div>
+<div id="done" style="display:none"><h1>Candidatura enviada com sucesso!</h1></div>
+<script>
+  // simula o usuário: clica em Candidatar-se, digita algo num campo, espera o robô e finaliza
+  document.getElementById('apply').onclick = () => {
+    document.getElementById('job').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+    document.getElementById('mine').value = 'digitado pelo usuário';
+  };
+  document.getElementById('finish').onclick = () => {
+    const ok = document.getElementById('sal').value && document.getElementById('eng').selectedIndex > 0
+               && document.getElementById('mine').value === 'digitado pelo usuário';
+    document.getElementById('step2').style.display = 'none';
+    const d = document.getElementById('done');
+    if (!ok) d.innerHTML = '<h1>FALHOU: etapa 2 não foi preenchida</h1>';
+    d.style.display = 'block';
+  };
+  setTimeout(() => document.getElementById('apply').click(), 2000);
+  setTimeout(() => document.getElementById('finish').click(), 8000);
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+# ---- Dados pessoais de quem usa: NUNCA compartilhar ----
+# Criado por `python run.py init` (seus dados, salário, CPF, preferências)
+config/profile.yaml
+# Memória com as respostas que você digitou nos formulários (pode conter CPF etc.)
+config/respostas_aprendidas.yaml
+# Seus currículos
+config/*.pdf
+# Gerado pelo uso: vagas, planilha de candidaturas, logs da IA e o navegador do robô
+# (data/browser-profile guarda seus logins, ex.: Gupy)
+data/
+
+# ---- Ambiente / artefatos ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+*.zip

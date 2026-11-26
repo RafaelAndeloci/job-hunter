@@ -1,0 +1,177 @@
+# Fontes de vagas: sites de carreiras das empresas.
+#   greenhouse:      boards.greenhouse.io/<slug>     (API pública)
+#   lever:           jobs.lever.co/<slug>            (API pública)
+#   ashby:           jobs.ashbyhq.com/<slug>         (API pública)
+#   smartrecruiters: jobs.smartrecruiters.com/<slug> (API pública)
+#   gupy:            <slug>.gupy.io                  (página de carreiras; candidatura com login Gupy)
+# Adicione com: python run.py add <url-da-página-de-vagas>   |   valide com: python run.py check --prune
+# Empresas "prioritárias" (nota +10, vagas de até 30 dias) ficam em premium_companies no profile.yaml.
+
+greenhouse:
+  # Grandes brasileiras / com vagas no Brasil
+- ifoodcarreiras   # iFood
+- c6bank
+- btgpactual
+- xpinc
+- stone
+- inter
+- quintoandar
+- vtex
+- ebanx
+- gympass
+- bancopan
+- getnet
+- arcoeducacao
+- jusbrasil
+- wildlifestudios
+- stripe
+  # Remote-first / LATAM
+- brex
+- gitlab
+- vercel
+- grafanalabs
+- elastic
+- canonical
+- mozilla
+- wikimedia
+- remotecom
+- automatticcareers
+- airtable
+- wizeline
+- rdstation
+- blip
+- remote
+- netlify
+- planetscale
+- gusto
+- mercury
+- intercom
+- algolia
+- contentful
+- storyblok
+# --- adicionadas (busca de empresas com vagas BR/remotas)
+- affirm
+- agibank
+- airbnb
+- apolloio   # Apollo.io
+- arionkoder
+- bitwarden
+- circleci
+- cockroachlabs   # Cockroach Labs
+- coinbase
+- datadog
+- descript
+- discord
+- dropbox
+- ebury
+- fivetran   # Fivetran 
+- gemini
+- instacart
+- lattice
+- mixpanel
+- monzo
+- pinterest
+- reddit
+- seatgeek
+- sezzle
+- tailscale
+- turing
+- twilio
+lever:
+# - ciandt   # removida: candidatura não funciona com o robô (Lever + hCaptcha)
+- spotify
+- neon
+- swile
+- flashapp
+- kavak
+- dlocal
+- kraken
+- toptal
+- starkbank
+# --- adicionadas (busca de empresas com vagas BR/remotas)
+- bluecoding
+- fly
+- outreach
+ashby:
+- nubank
+- thoughtworks
+- warren
+- nomad
+- deel
+- posthog
+- supabase
+- clerk
+- resend
+- vanta
+- linear
+- ramp
+- notion
+- zapier
+- turing
+- oyster
+- multiverse
+- truelogic
+- sanity
+- buffer
+- close
+- airbyte
+- n8n
+- temporal
+- sentry
+- mux
+- replit
+- plaid
+- webflow
+- miro
+# --- adicionadas (busca de empresas com vagas BR/remotas)
+- 1password
+- alchemy
+- amplitude
+- clickhouse
+- consensys
+- drata
+- fullstory
+- globo
+- gorgias
+- hopper
+- inngest
+- kayak
+- ledger
+- mural
+- prefect
+- railway
+- render
+- snyk
+- triggerdev
+- workos
+smartrecruiters:
+- experian   # Serasa Experian
+- wise
+gupy:
+- vemproitau   # Itaú Unibanco
+- grupoboticario
+- localiza
+- pagseguro  # PagBank
+- sicredi
+- stefanini
+- porto
+- ambev
+- vivo
+- weg
+- cogna
+- genial
+- creditas
+- softplan
+# --- adicionadas (busca de empresas com vagas BR/remotas)
+- asaas
+- compass
+- conexasaude
+- contasimples
+- globo
+- intelipost
+- memed
+- movida
+- renner
+- sidi
+- spread
+- uol

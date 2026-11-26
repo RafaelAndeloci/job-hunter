@@ -1,0 +1,11 @@
+<html><body><div id="f">
+<label for="n">Name *</label><input id="n" name="_systemfield_name" aria-required="true">
+<label for="e">Email *</label><input id="e" name="_systemfield_email" aria-required="true">
+<label id="cl">Country *</label><input role="combobox" aria-labelledby="cl" id="c" aria-required="true">
+<ul id="lb" role="listbox"></ul>
+<label for="s">What are your salary expectations?</label><input id="s">
+</div>
+<script>
+const c=document.getElementById('c'),lb=document.getElementById('lb');
+c.addEventListener('input',()=>{lb.innerHTML='';['Brazil','Bulgaria','Canada'].filter(x=>x.toLowerCase().startsWith(c.value.toLowerCase().slice(0,3))).forEach(x=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=x;li.onclick=()=>{c.value=x;lb.innerHTML=''};lb.appendChild(li)})});
+</script></body></html>

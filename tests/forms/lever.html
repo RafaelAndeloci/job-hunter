@@ -1,0 +1,14 @@
+<html><body><form action="thanks.html">
+<div class="application-question"><div class="application-label">Full name<span>✱</span></div><input name="name" required></div>
+<div class="application-question"><div class="application-label">Email ✱</div><input name="email" type="email" required></div>
+<div class="application-question"><div class="application-label">Current company</div><input name="org"></div>
+<div class="application-question"><div class="application-label">GitHub URL</div><input name="urls[GitHub]"></div>
+<div class="application-question"><div class="application-label">Resume/CV ✱</div><input type="file" name="resume" required></div>
+<div class="application-question"><div class="application-label">Additional information / Cover letter</div><textarea name="comments"></textarea></div>
+<fieldset><legend>Are you willing to relocate? *</legend>
+ <label><input type="radio" name="reloc" value="y" required> Yes</label><label><input type="radio" name="reloc" value="n"> No</label></fieldset>
+<div class="application-question"><div class="application-label">What is your favorite color? ✱</div><input name="color" required></div>
+<label><input type="checkbox" name="consent" required> I agree to the privacy policy *</label>
+<button type="submit">Submit application</button></form>
+<script>setTimeout(()=>{document.querySelector('[name=consent]').checked=true;document.querySelector('[name=color]').value='Blue';document.querySelector('form').requestSubmit()}, 4000)</script>
+</body></html>
